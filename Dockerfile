@@ -37,7 +37,11 @@ COPY --from=builder /usr/local/lib/python3.10/ /usr/local/lib/python3.10/
 
 # Copy application
 COPY . .
+RUN apt-get update && apt-get install -y wget
 
+RUN wget -O /bin/grpc_health_probe \
+    https://github.com/grpc-ecosystem/grpc-health-probe/releases/download/v0.4.24/grpc_health_probe-linux-amd64 \
+    && chmod +x /bin/grpc_health_probe
 EXPOSE 8080
 
 ENTRYPOINT ["python", "recommendation_server.py"]
